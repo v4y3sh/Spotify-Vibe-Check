@@ -110,7 +110,6 @@ def random_song():
 def recommend(track: str = Query(..., min_length=1), artist: str = Query(None)):
     """Find a song's cluster and return the top 5 most similar songs via cosine similarity."""
     track_lower = track.strip().lower()
-
     candidates = df[df["track_name_lower"] == track_lower]
     if candidates.empty:
         raise HTTPException(status_code=404, detail=f"Track '{track}' not found.")
@@ -122,14 +121,11 @@ def recommend(track: str = Query(..., min_length=1), artist: str = Query(None)):
 
     song = candidates.iloc[0]
     cluster_id = int(song["cluster"])
-
     input_features = song[FEATURE_COLS].values.reshape(1, -1)
-
     cluster_df = df[
         (df["cluster"] == cluster_id) &
         (df["track_name_lower"] != track_lower)
     ].copy()
-
     if cluster_df.empty:
         raise HTTPException(status_code=404, detail="Not enough songs in this cluster.")
 
