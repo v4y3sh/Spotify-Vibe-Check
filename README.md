@@ -2,7 +2,6 @@
 
 A full-stack, content-based music recommendation engine that analyzes the explicit "vibe" (audio features) of your favorite Spotify tracks and visually recommends mathematically identical songs. 
 
-![Project Interface](https://via.placeholder.com/800x400?text=Insert+Screenshot+Here) *(Replace this line with an actual screenshot of your site)*
 
 ## 🚀 Key Features
 - **Smart Recommendations:** Uses `Cosine Similarity` to find songs with the exact same multidimensional vibe (energy, danceability, acousticness).
